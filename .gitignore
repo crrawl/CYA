@@ -1,0 +1,14 @@
+# Node modules
+node_modules/
+
+.env
+logs/
+*.log
+
+# OS faili
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/ 

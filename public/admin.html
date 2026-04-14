@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="admin-sidebar glass-panel">
+        <div class="admin-sidebar-top">
+          <div class="brand admin-sidebar-brand">
+            <span class="brand-mark">CYA</span>
+            <span class="brand-copy" data-i18n="admin.brand">Admin Console</span>
+          </div>
+
+          <div class="admin-sidebar-intro">
+            <p class="eyebrow" data-i18n="admin.eyebrow">Restricted Access</p>
+            <p class="sidebar-copy" data-i18n="admin.sidebarText">
+              Centralized controls for platform operations, user oversight and internal publishing.
+            </p>
+          </div>
+
+          <label class="lang-select-wrap admin-lang" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+        </div>
+
+        <nav class="admin-sidebar-nav">
+          <button class="admin-nav-button is-active" type="button" data-admin-section="dashboard">
+            <span data-i18n="admin.navDashboard">Dashboard</span>
+            <small data-i18n="admin.navDashboardHint">Server, routes and platform health</small>
+          </button>
+          <button class="admin-nav-button" type="button" data-admin-section="users">
+            <span data-i18n="admin.navUsers">Users</span>
+            <small data-i18n="admin.navUsersHint">Accounts, roles and profile coverage</small>
+          </button>
+          <button class="admin-nav-button" type="button" data-admin-section="blog">
+            <span data-i18n="admin.navBlog">Blog</span>
+            <small data-i18n="admin.navBlogHint">Posts, comments and internal visibility</small>
+          </button>
+          <button class="admin-nav-button" type="button" data-admin-section="shop">
+            <span data-i18n="admin.navShop">Shop</span>
+            <small data-i18n="admin.navShopHint">Inventory, orders and customer activity</small>
+          </button>
+          <button class="admin-nav-button" type="button" data-admin-section="tickets">
+            <span>Tickets</span>
+            <small>Client support requests and triage</small>
+          </button>
+        </nav>
+
+        <div class="admin-sidebar-links">
+          <a class="ghost-button nav-link" href="/" data-i18n="nav.main">Home</a>
+          <a class="ghost-button nav-link" href="/dashboard" data-i18n="nav.dashboard">Dashboard</a>
+          <a class="ghost-button nav-link" href="/shop" data-i18n="nav.shop">Shop</a>
+          <a class="ghost-button nav-link" href="/blog" data-i18n="nav.blog">Blog</a>
+          <a class="ghost-button nav-link" href="/users/me" data-i18n="nav.profile" data-auth-link="user" hidden>Profile</a>
+          <button class="ghost-button" type="button" data-i18n="nav.logout" data-auth-link="user" data-logout-button hidden>Logout</button>
+        </div>
+      </aside>
+
+      <main class="admin-content">
+        <section class="glass-panel admin-hero">
+          <p class="eyebrow" data-i18n="admin.sectionLabel">Platform Control</p>
+          <h1 class="dashboard-title" data-i18n="admin.title">Administrative controls for internal operators.</h1>
+          <p class="hero-text" data-i18n="admin.text">
+            This console gives admins a quick overview of high-risk content, internal publishing and privileged operator workflows.
+          </p>
+        </section>
+
+        <section class="admin-section is-active" data-admin-panel="dashboard">
+          <div class="admin-section-heading">
+            <div>
+              <div class="panel-label" data-i18n="admin.navDashboard">Dashboard</div>
+              <h2 data-i18n="admin.dashboardHeading">Server and website overview</h2>
+            </div>
+          </div>
+
+          <div class="admin-metric-grid" id="admin-metrics"></div>
+
+          <div class="admin-panel-grid admin-panel-grid-dashboard">
+            <section class="glass-panel admin-panel">
+              <div class="section-row">
+                <div>
+                  <div class="panel-label" data-i18n="admin.systemLabel">System</div>
+                  <h2 data-i18n="admin.systemTitle">Server, auth and route inventory</h2>
+                </div>
+              </div>
+              <div id="admin-system-overview" class="admin-stack"></div>
+              <form id="admin-site-form" class="auth-form compact-form admin-form">
+                <label>
+                  <span>Hero badge</span>
+                  <input type="text" name="hero_badge" />
+                </label>
+                <label>
+                  <span>Hero title</span>
+                  <input type="text" name="hero_title" />
+                </label>
+                <label>
+                  <span>Hero text</span>
+                  <textarea name="hero_text"></textarea>
+                </label>
+                <label>
+                  <span>Announcement</span>
+                  <textarea name="announcement"></textarea>
+                </label>
+                <div class="shop-form-row">
+                  <label>
+                    <span>Support status</span>
+                    <input type="text" name="support_status" />
+                  </label>
+                  <label>
+                    <span>Response SLA</span>
+                    <input type="text" name="response_sla" />
+                  </label>
+                </div>
+                <div class="shop-form-row">
+                  <label>
+                    <span>Active engagements</span>
+                    <input type="text" name="active_assessments" />
+                  </label>
+                  <label>
+                    <span>Next window</span>
+                    <input type="text" name="next_window" />
+                  </label>
+                </div>
+                <button class="primary-button" type="submit">Save site settings</button>
+                <p id="admin-site-message" class="auth-message">Update landing page content and support status.</p>
+              </form>
+            </section>
+
+            <section class="glass-panel admin-panel">
+              <div class="section-row">
+                <div>
+                  <div class="panel-label" data-i18n="admin.rolesLabel">Roles</div>
+                  <h2 data-i18n="admin.rolesTitle">Role distribution</h2>
+                </div>
+              </div>
+              <div id="admin-dashboard-roles" class="admin-list"></div>
+            </section>
+
+            <section class="glass-panel admin-panel">
+              <div class="section-row">
+                <div>
+                  <div class="panel-label" data-i18n="admin.ordersLabel">Orders</div>
+                  <h2 data-i18n="admin.ordersTitle">Recent shop orders</h2>
+                </div>
+              </div>
+              <div id="admin-dashboard-orders" class="admin-list"></div>
+            </section>
+
+            <section class="glass-panel admin-panel">
+              <div class="section-row">
+                <div>
+                  <div class="panel-label" data-i18n="admin.routesLabel">Surface</div>
+                  <h2 data-i18n="admin.routesTitle">Privileged route map</h2>
+                </div>
+              </div>
+              <div id="admin-route-map" class="admin-tag-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-section" data-admin-panel="users" hidden>
+          <div class="admin-section-heading">
+            <div>
+              <div class="panel-label" data-i18n="admin.navUsers">Users</div>
+              <h2 data-i18n="admin.usersHeading">User management and account oversight</h2>
+            </div>
+          </div>
+
+          <div id="admin-users-summary" class="admin-mini-grid"></div>
+
+          <div class="admin-panel-grid">
+            <section class="glass-panel admin-panel">
+              <div class="section-row">
+                <div>
+                  <div class="panel-label" data-i18n="admin.usersLabel">Users</div>
+                  <h2 data-i18n="admin.usersTitle">Newest accounts</h2>
+                </div>
+              </div>
+              <div id="admin-users" class="admin-list"></div>
+            </section>
+
+            <section class="glass-panel admin-panel">
+              <div class="section-row">
+                <div>
+                  <div class="panel-label" data-i18n="admin.rolesLabel">Roles</div>
+                  <h2 data-i18n="admin.usersRolesTitle">Role and access distribution</h2>
+                </div>
+              </div>
+              <div id="admin-users-roles" class="admin-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-section" data-admin-panel="blog" hidden>
+          <div class="admin-section-heading">
+            <div>
+              <div class="panel-label" data-i18n="admin.navBlog">Blog</div>
+              <h2 data-i18n="admin.blogHeading">Blog content and moderation controls</h2>
+            </div>
+          </div>
+
+          <div id="admin-blog-summary" class="admin-mini-grid"></div>
+
+          <section class="glass-panel admin-panel">
+            <div class="section-row">
+              <div>
+                <div class="panel-label">Publish</div>
+                <h2>Blog management</h2>
+              </div>
+            </div>
+            <form id="admin-post-form" class="auth-form compact-form admin-form">
+              <label>
+                <span>Title</span>
+                <input type="text" name="title" required />
+              </label>
+              <label>
+                <span>Content</span>
+                <textarea name="content" required></textarea>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" name="isInternal" />
+                <span>Internal only</span>
+              </label>
+              <button class="primary-button" type="submit">Publish post</button>
+              <p id="admin-post-message" class="auth-message">Create a new blog or internal post.</p>
+            </form>
+          </section>
+
+          <div class="admin-panel-grid">
+            <section class="glass-panel admin-panel">
+              <div class="section-row">
+                <div>
+                  <div class="panel-label" data-i18n="admin.postsLabel">Posts</div>
+                  <h2 data-i18n="admin.postsTitle">Latest blog content</h2>
+                </div>
+              </div>
+              <div id="admin-blog-posts" class="admin-list"></div>
+            </section>
+
+            <section class="glass-panel admin-panel">
+              <div class="section-row">
+                <div>
+                  <div class="panel-label" data-i18n="admin.commentsLabel">Comments</div>
+                  <h2 data-i18n="admin.commentsTitle">Latest blog comments</h2>
+                </div>
+              </div>
+              <div id="admin-blog-comments" class="admin-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-section" data-admin-panel="shop" hidden>
+          <div class="admin-section-heading">
+            <div>
+              <div class="panel-label" data-i18n="admin.navShop">Shop</div>
+              <h2 data-i18n="admin.shopHeading">Store operations and commerce management</h2>
+            </div>
+          </div>
+
+          <div id="admin-shop-summary" class="admin-mini-grid"></div>
+
+          <section class="glass-panel admin-panel">
+            <div class="section-row">
+              <div>
+                <div class="panel-label">Catalog</div>
+                <h2>Shop management</h2>
+              </div>
+            </div>
+            <form id="admin-product-form" class="auth-form compact-form admin-form">
+              <div class="shop-form-row">
+                <label>
+                  <span>Title</span>
+                  <input type="text" name="title" required />
+                </label>
+                <label>
+                  <span>Slug</span>
+                  <input type="text" name="slug" required />
+                </label>
+              </div>
+              <label>
+                <span>Description</span>
+                <textarea name="description" required></textarea>
+              </label>
+              <div class="shop-form-row">
+                <label>
+                  <span>Category</span>
+                  <input type="text" name="category" required />
+                </label>
+                <label>
+                  <span>Price cents</span>
+                  <input type="number" name="priceCents" required />
+                </label>
+              </div>
+              <div class="shop-form-row">
+                <label>
+                  <span>Stock qty</span>
+                  <input type="number" name="stockQty" required />
+                </label>
+                <label>
+                  <span>Badge</span>
+                  <input type="text" name="badge" />
+                </label>
+              </div>
+              <label>
+                <span>Shipping label</span>
+                <input type="text" name="shippingLabel" />
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" name="isFeatured" />
+                <span>Featured product</span>
+              </label>
+              <button class="primary-button" type="submit">Create product</button>
+              <p id="admin-product-message" class="auth-message">Add a new product to the storefront.</p>
+            </form>
+          </section>
+
+          <div class="admin-panel-grid">
+            <section class="glass-panel admin-panel">
+              <div class="section-row">
+                <div>
+                  <div class="panel-label" data-i18n="admin.productsLabel">Products</div>
+                  <h2 data-i18n="admin.productsTitle">Shop inventory overview</h2>
+                </div>
+              </div>
+              <div id="admin-shop-products" class="admin-list"></div>
+            </section>
+
+            <section class="glass-panel admin-panel">
+              <div class="section-row">
+                <div>
+                  <div class="panel-label" data-i18n="admin.shopOpsLabel">Shop Ops</div>
+                  <h2 data-i18n="admin.shopOpsTitle">Recent commerce activity</h2>
+                </div>
+              </div>
+              <div id="admin-shop-orders" class="admin-list"></div>
+              <div id="admin-shop-meta" class="admin-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-section" data-admin-panel="tickets" hidden>
+          <div class="admin-section-heading">
+            <div>
+              <div class="panel-label">Tickets</div>
+              <h2>Client support requests</h2>
+            </div>
+          </div>
+
+          <div id="admin-ticket-summary" class="admin-mini-grid"></div>
+
+          <section class="glass-panel admin-panel">
+            <div class="section-row">
+              <div>
+                <div class="panel-label">Inbox</div>
+                <h2>Support queue</h2>
+              </div>
+            </div>
+            <div id="admin-tickets" class="admin-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/admin.js"></script>
+  </body>
+</html>

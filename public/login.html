@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy">Access Portal</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/admin" data-auth-link="admin" hidden>Admin</a>
+          <a class="ghost-button nav-link" href="/dashboard" data-auth-link="admin" hidden>Dashboard</a>
+          <a class="ghost-button nav-link" href="/users/me" data-auth-link="user" hidden>Profile</a>
+          <a class="ghost-button nav-link" href="/login" data-auth-link="guest">Login</a>
+          <button class="ghost-button" type="button" data-auth-link="user" data-logout-button hidden>Logout</button>
+        </nav>
+      </header>
+    </div>
+    <div class="auth-shell">
+      <section class="glass-panel auth-screen">
+        <div class="auth-topbar">
+          <div class="panel-label" data-i18n="login.label">Secure Login</div>
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+        </div>
+        <h1 class="auth-title" data-i18n="login.title">Enter the CYA analyst portal</h1>
+        <p class="auth-subtitle" data-i18n="login.subtitle">
+          A signed JWT cookie is issued after successful login.
+        </p>
+        <form class="auth-form" data-auth-form="login">
+          <label>
+            <span data-i18n="form.username">Username</span>
+            <input type="text" name="username" placeholder="admin" required />
+          </label>
+          <label>
+            <span data-i18n="form.password">Password</span>
+            <input type="password" name="password" data-i18n-placeholder="login.passwordPlaceholder" placeholder="Enter password" required />
+          </label>
+          <button type="submit" class="primary-button full-width" data-i18n="nav.login">Login</button>
+        </form>
+        <p id="message" class="auth-message" data-i18n="login.message">
+          Credentials are validated against the CYA SQLite user store.
+        </p>
+        <p class="auth-switch">
+          <span data-i18n="login.need">Need access?</span>
+          <a href="/register" data-i18n="login.create">Create an account</a>
+          <span data-i18n="login.suffix">and continue to the blog.</span>
+        </p>
+      </section>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/auth.js"></script>
+  </body>
+</html>

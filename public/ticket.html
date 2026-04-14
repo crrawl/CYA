@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Support Ticket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy">Support Desk</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/">Home</a>
+          <a class="ghost-button nav-link" href="/blog">Blog</a>
+          <a class="ghost-button nav-link" href="/shop">Shop</a>
+          <a class="ghost-button nav-link" href="/admin" data-auth-link="admin" hidden>Admin</a>
+        </nav>
+      </header>
+
+      <main class="profile-grid">
+        <section class="glass-panel profile-editor">
+          <div class="panel-label">Submit Request</div>
+          <h2 id="ticket-heading">Create a support ticket</h2>
+          <p class="sidebar-copy" id="ticket-copy">
+            Leave a message for the CYA support team. After submission you will be redirected to the new ticket page.
+          </p>
+
+          <form id="ticket-form" class="auth-form">
+            <label>
+              <span>Full name</span>
+              <input type="text" name="fullName" placeholder="John Doe" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" placeholder="john@client.local" required />
+            </label>
+            <label>
+              <span>Subject</span>
+              <input type="text" name="subject" placeholder="Unable to access customer dashboard" required />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea name="message" placeholder="Describe the issue, impact and time of occurrence." required></textarea>
+            </label>
+            <button type="submit" class="primary-button full-width">Submit ticket</button>
+          </form>
+
+          <section id="ticket-view" class="glass-panel admin-form" hidden>
+            <div class="panel-label">Ticket Details</div>
+            <div class="profile-meta">
+              <div class="status-row">
+                <span>Requester</span>
+                <strong id="ticket-requester">-</strong>
+              </div>
+              <div class="status-row">
+                <span>Email</span>
+                <strong id="ticket-email">-</strong>
+              </div>
+              <div class="status-row">
+                <span>Subject</span>
+                <strong id="ticket-subject">-</strong>
+              </div>
+              <div class="status-row">
+                <span>Assigned admin</span>
+                <strong id="ticket-admin">-</strong>
+              </div>
+            </div>
+            <div class="detail-content">
+              <p id="ticket-message-body">-</p>
+            </div>
+          </section>
+
+          <p id="ticket-message" class="auth-message">Create a ticket or open an existing one by ID.</p>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/ticket.js"></script>
+  </body>
+</html>

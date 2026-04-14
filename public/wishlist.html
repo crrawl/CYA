@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Wishlist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell shop-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy" data-i18n="wishlist.brand">Wishlist</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/" data-i18n="nav.main">Home</a>
+          <a class="ghost-button nav-link" href="/shop" data-i18n="nav.shop">Shop</a>
+          <a class="ghost-button nav-link" href="/shop/cart" data-i18n="shop.cart">Cart</a>
+          <a class="ghost-button nav-link" href="/users/me" data-i18n="nav.profile" data-auth-link="user" hidden>Profile</a>
+          <a class="ghost-button nav-link" href="/admin" data-i18n="nav.admin" data-auth-link="admin" hidden>Admin</a>
+          <button class="ghost-button" type="button" data-i18n="nav.logout" data-auth-link="user" data-logout-button hidden>Logout</button>
+        </nav>
+      </header>
+
+      <main class="shop-main">
+        <section class="glass-panel">
+          <p class="eyebrow" data-i18n="wishlist.eyebrow">Saved For Later</p>
+          <h1 class="dashboard-title" data-i18n="wishlist.title">Track gear your team may need later.</h1>
+          <p class="hero-text" data-i18n="wishlist.subtitle">This page keeps saved tools separate from the cart, like a typical modern online store.</p>
+        </section>
+
+        <section class="glass-panel">
+          <div class="section-row">
+            <div>
+              <p class="eyebrow" data-i18n="shop.wishlistEyebrow">Saved Gear</p>
+              <h2 data-i18n="wishlist.itemsTitle">Saved products</h2>
+            </div>
+            <span id="wishlist-page-count" class="pill">0</span>
+          </div>
+          <div id="wishlist-page-items" class="shop-product-grid"></div>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/shop-ui.js"></script>
+    <script src="/assets/js/wishlist.js"></script>
+  </body>
+</html>

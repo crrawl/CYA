@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell shop-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy" data-i18n="checkout.brand">Checkout</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/shop" data-i18n="nav.shop">Shop</a>
+          <a class="ghost-button nav-link" href="/shop/cart" data-i18n="shop.cart">Cart</a>
+          <a class="ghost-button nav-link" href="/shop/payment-methods" data-i18n="payment.nav">Payment Methods</a>
+          <button class="ghost-button" type="button" data-i18n="nav.logout" data-auth-link="user" data-logout-button hidden>Logout</button>
+        </nav>
+      </header>
+
+      <main class="shop-main">
+        <section class="glass-panel">
+          <p class="eyebrow" data-i18n="checkout.eyebrow">Final Step</p>
+          <h1 class="dashboard-title" data-i18n="checkout.title">Shipping and order confirmation.</h1>
+          <p class="hero-text" data-i18n="checkout.subtitle">Choose a saved payment method, add a shipping address and confirm the order.</p>
+        </section>
+
+        <section class="split-section">
+          <section class="glass-panel shop-cart-panel">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="checkout.shippingEyebrow">Shipping</p>
+              <h2 data-i18n="checkout.shippingTitle">Delivery details</h2>
+            </div>
+
+            <div class="checkout-group">
+              <h3 data-i18n="checkout.savedAddresses">Saved addresses</h3>
+              <div id="shipping-addresses" class="shop-cart-items"></div>
+            </div>
+
+            <form id="shipping-address-form" class="auth-form compact-form">
+              <label>
+                <span data-i18n="checkout.recipientName">Recipient name</span>
+                <input type="text" name="recipientName" required />
+              </label>
+              <label>
+                <span data-i18n="checkout.lineOne">Address line 1</span>
+                <input type="text" name="lineOne" required />
+              </label>
+              <label>
+                <span data-i18n="checkout.lineTwo">Address line 2</span>
+                <input type="text" name="lineTwo" />
+              </label>
+              <div class="shop-form-row">
+                <label>
+                  <span data-i18n="checkout.city">City</span>
+                  <input type="text" name="city" required />
+                </label>
+                <label>
+                  <span data-i18n="checkout.postalCode">Postal code</span>
+                  <input type="text" name="postalCode" required />
+                </label>
+              </div>
+              <div class="shop-form-row">
+                <label>
+                  <span data-i18n="checkout.country">Country</span>
+                  <input type="text" name="country" required />
+                </label>
+                <label>
+                  <span data-i18n="checkout.phone">Phone</span>
+                  <input type="text" name="phone" required />
+                </label>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" name="isDefault" />
+                <span data-i18n="checkout.defaultAddress">Set as default shipping address</span>
+              </label>
+              <button type="submit" class="ghost-button full-width" data-i18n="checkout.addAddress">Add shipping address</button>
+            </form>
+            <p id="shipping-message" class="auth-message" data-i18n="checkout.shippingMessage">Add a shipping address to continue.</p>
+          </section>
+
+          <section class="glass-panel shop-trust-panel">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="checkout.summaryEyebrow">Order Summary</p>
+              <h2 data-i18n="checkout.summaryTitle">Confirm your order</h2>
+            </div>
+
+            <div class="checkout-group">
+              <h3 data-i18n="checkout.paymentMethod">Payment method</h3>
+              <div id="checkout-payment-methods" class="shop-cart-items"></div>
+            </div>
+
+            <div class="checkout-group">
+              <h3 data-i18n="checkout.shippingMethod">Shipping method</h3>
+              <div id="shipping-methods" class="shop-cart-items"></div>
+            </div>
+
+            <div class="checkout-group">
+              <h3 data-i18n="checkout.items">Items</h3>
+              <div id="checkout-items" class="shop-cart-items"></div>
+            </div>
+
+            <div class="shop-cart-footer">
+              <div class="status-row">
+                <span data-i18n="checkout.subtotal">Subtotal</span>
+                <strong id="checkout-subtotal">&euro;0</strong>
+              </div>
+              <div class="status-row">
+                <span data-i18n="checkout.shippingCost">Shipping</span>
+                <strong id="checkout-shipping-cost">&euro;0</strong>
+              </div>
+              <div class="status-row">
+                <span data-i18n="checkout.total">Total</span>
+                <strong id="checkout-total">&euro;0</strong>
+              </div>
+              <button id="checkout-submit" class="primary-button full-width" type="button" data-i18n="checkout.confirm">Confirm order</button>
+            </div>
+            <p id="checkout-message" class="auth-message" data-i18n="checkout.message">Review payment and shipping before confirming the order.</p>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/checkout.js"></script>
+  </body>
+</html>

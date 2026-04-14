@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Cyber Yield Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell landing-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy" data-i18n="site.brand">Cyber Yield Analytics</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/shop" data-i18n="nav.shop">Shop</a>
+          <a class="ghost-button nav-link" href="/blog" data-i18n="nav.blog">Blog</a>
+          <a class="ghost-button nav-link" href="/admin" data-i18n="nav.admin" data-auth-link="admin" hidden>Admin</a>
+          <a class="ghost-button nav-link" href="/dashboard" data-i18n="nav.dashboard" data-auth-link="admin" hidden>Dashboard</a>
+          <a class="ghost-button nav-link" href="/login" data-i18n="nav.login" data-auth-link="guest">Login</a>
+          <a class="ghost-button nav-link" href="/users/me" data-i18n="nav.profile" data-auth-link="user" hidden>Profile</a>
+          <button class="ghost-button" type="button" data-i18n="nav.logout" data-auth-link="user" data-logout-button hidden>Logout</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero-layout landing-hero">
+          <section class="hero-copy">
+            <p id="home-hero-badge" class="eyebrow" data-i18n="landing.eyebrow">Offensive security for fintech and ecommerce</p>
+            <h1 id="home-hero-title" data-i18n="landing.title">Pentesting that finds the breach path before criminals do.</h1>
+            <p id="home-hero-text" class="hero-text" data-i18n="landing.text">
+              CYA is a boutique offensive security company that helps payment, SaaS and online retail teams validate real-world attack paths across web apps, APIs, cloud estates and employee workflows.
+            </p>
+
+            <div class="hero-cta">
+              <a class="primary-button large nav-link" href="/register" data-i18n="landing.ctaPrimary">Book Assessment</a>
+              <a class="ghost-button large nav-link" href="/blog" data-i18n="landing.ctaSecondary">Read Advisories</a>
+            </div>
+
+            <div class="landing-badges">
+              <span class="signal-pill" data-i18n="landing.badgeOne">Web & API Pentests</span>
+              <span class="signal-pill" data-i18n="landing.badgeTwo">Cloud Attack Surface Reviews</span>
+              <span class="signal-pill" data-i18n="landing.badgeThree">Adversary Simulation</span>
+            </div>
+          </section>
+
+          <section class="glass-panel terminal-panel">
+            <div class="terminal-header">
+              <span class="terminal-dot is-red"></span>
+              <span class="terminal-dot is-amber"></span>
+              <span class="terminal-dot is-green"></span>
+              <span class="terminal-label">engagement/live-brief</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-line"><span class="terminal-key">$ scope</span><span class="terminal-value">client-prod-api, auth-portal, payment-webhooks</span></div>
+              <div class="terminal-line"><span class="terminal-key">$ objective</span><span class="terminal-value">validate authz gaps, chained SSRF, tenant breakout risk</span></div>
+              <div class="terminal-line"><span class="terminal-key">$ coverage</span><span class="terminal-value">external, authenticated, role abuse, business logic</span></div>
+              <div class="terminal-line"><span class="terminal-key">$ output</span><span class="terminal-value">exec brief, technical report, remediation workshop</span></div>
+            </div>
+            <div class="terminal-footer">
+              <div class="terminal-stat">
+                <strong>118</strong>
+                <span data-i18n="landing.statSurface">attack paths mapped</span>
+              </div>
+              <div class="terminal-stat">
+                <strong>14</strong>
+                <span data-i18n="landing.statCritical">critical chains validated</span>
+              </div>
+              <div class="terminal-stat">
+                <strong>72h</strong>
+                <span data-i18n="landing.statReport">to first report draft</span>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="landing-proof">
+          <div class="metric-card">
+            <span class="metric-value">150+</span>
+            <span class="metric-label" data-i18n="landing.metricOne">assessments delivered in fintech, SaaS and retail</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">24/7</span>
+            <span class="metric-label" data-i18n="landing.metricTwo">coverage for exposed portals, APIs and partner integrations</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">3-5d</span>
+            <span class="metric-label" data-i18n="landing.metricThree">typical turnaround for targeted application engagements</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">92%</span>
+            <span class="metric-label" data-i18n="landing.metricFour">of findings reproduced live with client engineering teams</span>
+          </div>
+        </section>
+
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/shop-ui.js"></script>
+    <script src="/assets/js/home.js"></script>
+  </body>
+</html>

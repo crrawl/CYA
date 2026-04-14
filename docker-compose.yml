@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cya-app
+    environment:
+      PORT: 3000
+      COOKIE_SECURE: "true"
+      JWT_SECRET: "cya-jwt-secret-dev"
+      ENABLE_VULN_HTTPS_DOWNGRADE: "true"
+    volumes:
+      - ./data:/app/data
+      - ./public/uploads:/app/public/uploads
+    expose:
+      - "3000"
+    networks:
+      - cya-bridge
+    restart: unless-stopped
+
+  proxy:
+    build:
+      context: .
+      dockerfile: docker/nginx.Dockerfile
+    container_name: cya-proxy
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./certs:/etc/nginx/certs
+    networks:
+      - cya-bridge
+    restart: unless-stopped
+
+networks:
+  cya-bridge:
+    driver: bridge

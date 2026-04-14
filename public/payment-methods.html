@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Payment Methods</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell shop-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy" data-i18n="payment.brand">Payment Methods</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/" data-i18n="nav.main">Home</a>
+          <a class="ghost-button nav-link" href="/shop" data-i18n="nav.shop">Shop</a>
+          <a class="ghost-button nav-link" href="/shop/cart" data-i18n="shop.cart">Cart</a>
+          <a class="ghost-button nav-link" href="/shop/wishlist" data-i18n="shop.wishlist">Wishlist</a>
+          <a class="ghost-button nav-link" href="/users/me" data-i18n="nav.profile" data-auth-link="user" hidden>Profile</a>
+          <button class="ghost-button" type="button" data-i18n="nav.logout" data-auth-link="user" data-logout-button hidden>Logout</button>
+        </nav>
+      </header>
+
+      <main class="shop-main">
+        <section class="glass-panel">
+          <p class="eyebrow" data-i18n="payment.eyebrow">Billing Vault</p>
+          <h1 class="dashboard-title" data-i18n="payment.title">Manage saved payment methods.</h1>
+          <p class="hero-text" data-i18n="payment.subtitle">Add a card, review the default method and keep billing data separate from the cart page.</p>
+        </section>
+
+        <section class="split-section">
+          <section class="glass-panel shop-trust-panel">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="payment.listEyebrow">Saved Cards</p>
+              <h2 data-i18n="payment.listTitle">Available payment methods</h2>
+            </div>
+            <div id="payment-method-list" class="shop-cart-items"></div>
+          </section>
+
+          <section class="glass-panel shop-cart-panel">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="payment.formEyebrow">Add New</p>
+              <h2 data-i18n="payment.formTitle">Attach a payment method</h2>
+            </div>
+            <form id="payment-method-form" class="auth-form compact-form">
+              <label>
+                <span data-i18n="cart.cardholder">Cardholder Name</span>
+                <input type="text" name="cardholderName" required />
+              </label>
+              <label>
+                <span data-i18n="cart.cardNumber">Card Number</span>
+                <input type="text" name="cardNumber" inputmode="numeric" required />
+              </label>
+              <div class="shop-form-row">
+                <label>
+                  <span data-i18n="cart.expiryMonth">Expiry Month</span>
+                  <input type="number" name="expiryMonth" min="1" max="12" required />
+                </label>
+                <label>
+                  <span data-i18n="cart.expiryYear">Expiry Year</span>
+                  <input type="number" name="expiryYear" min="2026" max="2040" required />
+                </label>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" name="isDefault" />
+                <span data-i18n="cart.defaultMethod">Set as default payment method</span>
+              </label>
+              <button type="submit" class="primary-button full-width" data-i18n="cart.addPayment">Add payment method</button>
+            </form>
+            <p id="payment-message" class="auth-message" data-i18n="payment.message">Add a payment method and return to the cart when ready.</p>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/payment-methods.js"></script>
+  </body>
+</html>

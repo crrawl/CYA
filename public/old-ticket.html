@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Legacy Ticket API</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy">Legacy Ticket CRUD</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/">Home</a>
+          <a class="ghost-button nav-link" href="/admin" data-auth-link="admin" hidden>Admin</a>
+        </nav>
+      </header>
+
+      <main class="profile-grid">
+        <section class="glass-panel profile-card">
+          <div class="panel-label">Legacy JSON API</div>
+          <h1 class="profile-name">/old/ticket</h1>
+          <p class="sidebar-copy">Use this page to exercise the full legacy CRUD surface with only <code>id</code> and <code>message</code>.</p>
+          <div class="profile-meta">
+            <div class="status-row">
+              <span>Create</span>
+              <strong>POST /old/ticket</strong>
+            </div>
+            <div class="status-row">
+              <span>Read all</span>
+              <strong>GET /old/ticket</strong>
+            </div>
+            <div class="status-row">
+              <span>Read one</span>
+              <strong>GET /old/ticket/:id</strong>
+            </div>
+            <div class="status-row">
+              <span>Update</span>
+              <strong>PUT/PATCH /old/ticket/:id</strong>
+            </div>
+            <div class="status-row">
+              <span>Delete</span>
+              <strong>DELETE /old/ticket/:id</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-panel profile-editor">
+          <div class="panel-label">Test Harness</div>
+          <h2>Legacy ticket operations</h2>
+          <p class="sidebar-copy">Create a ticket, load it by ID, update it, or remove it. Responses are rendered below.</p>
+
+          <form id="legacy-ticket-form" class="auth-form">
+            <div class="shop-form-row">
+              <label>
+                <span>Ticket ID</span>
+                <input type="number" name="id" placeholder="Optional for create" />
+              </label>
+            </div>
+            <label>
+              <span>Message</span>
+              <textarea name="message" placeholder="Legacy client issue description"></textarea>
+            </label>
+            <div class="detail-actions">
+              <button class="primary-button" type="button" data-legacy-action="create">Create</button>
+              <button class="ghost-button" type="button" data-legacy-action="list">List</button>
+              <button class="ghost-button" type="button" data-legacy-action="read">Read</button>
+              <button class="ghost-button" type="button" data-legacy-action="put">PUT</button>
+              <button class="ghost-button" type="button" data-legacy-action="patch">PATCH</button>
+              <button class="ghost-button" type="button" data-legacy-action="delete">Delete</button>
+            </div>
+          </form>
+
+          <p id="legacy-ticket-message" class="auth-message">Choose an action to call the legacy ticket API.</p>
+          <pre id="legacy-ticket-output" class="detail-content legacy-output">{}</pre>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/old-ticket.js"></script>
+  </body>
+</html>

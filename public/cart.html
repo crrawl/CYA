@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Cart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell shop-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy" data-i18n="cart.brand">Cart</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/" data-i18n="nav.main">Home</a>
+          <a class="ghost-button nav-link" href="/shop" data-i18n="nav.shop">Shop</a>
+          <a class="ghost-button nav-link" href="/shop/wishlist" data-i18n="shop.wishlist">Wishlist</a>
+          <a class="ghost-button nav-link" href="/shop/payment-methods" data-i18n="payment.nav">Payment Methods</a>
+          <a class="ghost-button nav-link" href="/users/me" data-i18n="nav.profile" data-auth-link="user" hidden>Profile</a>
+          <a class="ghost-button nav-link" href="/admin" data-i18n="nav.admin" data-auth-link="admin" hidden>Admin</a>
+          <button class="ghost-button" type="button" data-i18n="nav.logout" data-auth-link="user" data-logout-button hidden>Logout</button>
+        </nav>
+      </header>
+
+      <main class="shop-main">
+        <section class="glass-panel">
+          <p class="eyebrow" data-i18n="cart.eyebrow">Checkout Prep</p>
+          <h1 class="dashboard-title" data-i18n="cart.title">Review your loadout and payment details.</h1>
+          <p class="hero-text" data-i18n="cart.subtitle">Manage saved payment methods, remove items and get the cart ready for checkout.</p>
+        </section>
+
+        <section class="split-section">
+          <section class="glass-panel shop-cart-panel">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="shop.cartEyebrow">Cart Preview</p>
+              <h2 data-i18n="cart.itemsTitle">Items in your cart</h2>
+            </div>
+            <div id="cart-page-items" class="shop-cart-items"></div>
+            <div class="shop-cart-footer">
+              <div class="status-row">
+                <span data-i18n="shop.cartTotal">Estimated total</span>
+                <strong id="cart-page-total">&euro;0</strong>
+              </div>
+              <a class="primary-button full-width nav-link" href="/shop/checkout" data-i18n="shop.checkout">Proceed to checkout</a>
+            </div>
+          </section>
+
+          <section class="glass-panel shop-trust-panel">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="cart.paymentEyebrow">Billing</p>
+              <h2 data-i18n="cart.summaryTitle">Payment summary</h2>
+            </div>
+            <div id="cart-payment-summary" class="shop-cart-items"></div>
+            <div class="shop-cart-footer">
+              <a class="ghost-button full-width nav-link" href="/shop/payment-methods" data-i18n="cart.managePayments">Manage payment methods</a>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/shop-ui.js"></script>
+    <script src="/assets/js/cart.js"></script>
+  </body>
+</html>

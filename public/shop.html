@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell shop-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy" data-i18n="shop.brand">CYA Tactical Store</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/blog" data-i18n="nav.blog">Blog</a>
+          <a class="ghost-button nav-link" href="/shop" data-i18n="nav.shop">Shop</a>
+          <a class="ghost-button nav-link" href="/admin" data-i18n="nav.admin" data-auth-link="admin" hidden>Admin</a>
+          <a class="ghost-button nav-link" href="/dashboard" data-i18n="nav.dashboard" data-auth-link="admin" hidden>Dashboard</a>
+          <a class="ghost-button nav-link" href="/users/me" data-i18n="nav.profile" data-auth-link="user" hidden>Profile</a>
+          <a class="ghost-button nav-link" href="/login" data-i18n="nav.login" data-auth-link="guest">Login</a>
+          <button class="ghost-button" type="button" data-i18n="nav.logout" data-auth-link="user" data-logout-button hidden>Logout</button>
+        </nav>
+      </header>
+
+      <main class="shop-main">
+        <section class="shop-hero">
+          <article class="glass-panel shop-hero-copy">
+            <p class="eyebrow" data-i18n="shop.eyebrow">Operator-grade tools & field gear</p>
+            <h1 class="shop-title" data-i18n="shop.title">Build your red team loadout in one place.</h1>
+            <p class="hero-text" data-i18n="shop.subtitle">
+              CYA Shop stocks lab hardware, wireless gear, badges, implants, cables and operator kits for internal security teams, pentesters and cyber ranges.
+            </p>
+            <div class="hero-cta">
+              <a class="primary-button large nav-link" href="#catalog" data-i18n="shop.ctaPrimary">Browse Catalog</a>
+              <button class="ghost-button large" type="button" data-shop-scroll="#featured-grid" data-i18n="shop.ctaSecondary">View Bestsellers</button>
+            </div>
+            <div class="landing-badges">
+              <span class="signal-pill" data-i18n="shop.highlightOne">Fast EU shipping</span>
+              <span class="signal-pill" data-i18n="shop.highlightTwo">Bulk team orders</span>
+              <span class="signal-pill" data-i18n="shop.highlightThree">Lab-ready kits</span>
+            </div>
+          </article>
+
+          <aside class="glass-panel shop-hero-panel">
+            <div class="panel-label" data-i18n="shop.panelLabel">This Week</div>
+            <h2 data-i18n="shop.panelTitle">Featured operator bundle</h2>
+            <div class="shop-bundle-card">
+              <div class="bundle-badge" data-i18n="shop.bundleBadge">Bundle</div>
+              <h3 data-i18n="shop.bundleTitle">Field Recon Starter Pack</h3>
+              <p data-i18n="shop.bundleText">Wi-Fi Pineapple Nano, lock bypass essentials, USB data blocker set and marked carry pouch.</p>
+              <div class="bundle-footer">
+                <strong>&euro;649</strong>
+                <button class="primary-button" type="button" data-bundle-add data-i18n="shop.addBundle">Add bundle</button>
+              </div>
+            </div>
+            <div class="shop-stat-row">
+              <div class="shop-stat">
+                <strong>48h</strong>
+                <span data-i18n="shop.statOne">dispatch window</span>
+              </div>
+              <div class="shop-stat">
+                <strong>12</strong>
+                <span data-i18n="shop.statTwo">kits in stock</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="shop-feature-strip">
+          <article class="glass-panel shop-feature-card">
+            <div class="panel-label" data-i18n="shop.featureOneLabel">Verified Hardware</div>
+            <p data-i18n="shop.featureOneText">Popular pentest and lab tools sourced for workshops, internal teams and training ranges.</p>
+          </article>
+          <article class="glass-panel shop-feature-card">
+            <div class="panel-label" data-i18n="shop.featureTwoLabel">Business Orders</div>
+            <p data-i18n="shop.featureTwoText">VAT invoicing, team procurement support and bundled shipments for client engagements.</p>
+          </article>
+          <article class="glass-panel shop-feature-card">
+            <div class="panel-label" data-i18n="shop.featureThreeLabel">Ready To Deploy</div>
+            <p data-i18n="shop.featureThreeText">Curated loadouts for field testing, lab exercises and security awareness demonstrations.</p>
+          </article>
+        </section>
+
+        <section class="landing-section">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="shop.categoriesEyebrow">Top Categories</p>
+            <h2 data-i18n="shop.categoriesTitle">Shop by mission type.</h2>
+          </div>
+          <div class="shop-category-grid">
+            <button class="glass-panel shop-category-card is-active" type="button" data-category-filter="all">
+              <span class="panel-label" data-i18n="shop.catAllLabel">All Gear</span>
+              <strong data-i18n="shop.catAllTitle">Full catalog</strong>
+            </button>
+            <button class="glass-panel shop-category-card" type="button" data-category-filter="wireless">
+              <span class="panel-label" data-i18n="shop.catWirelessLabel">Wireless</span>
+              <strong data-i18n="shop.catWirelessTitle">Wi-Fi & RF</strong>
+            </button>
+            <button class="glass-panel shop-category-card" type="button" data-category-filter="physical">
+              <span class="panel-label" data-i18n="shop.catPhysicalLabel">Physical</span>
+              <strong data-i18n="shop.catPhysicalTitle">Field entry gear</strong>
+            </button>
+            <button class="glass-panel shop-category-card" type="button" data-category-filter="payload">
+              <span class="panel-label" data-i18n="shop.catPayloadLabel">Payloads</span>
+              <strong data-i18n="shop.catPayloadTitle">USB & implants</strong>
+            </button>
+          </div>
+        </section>
+
+        <section class="landing-section" id="catalog">
+          <div class="shop-toolbar">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="shop.catalogEyebrow">Catalog</p>
+              <h2 data-i18n="shop.catalogTitle">Popular tools and operator kits.</h2>
+            </div>
+            <div class="shop-toolbar-controls">
+              <input id="shop-search" class="shop-search" type="search" placeholder="Search gear" data-i18n-placeholder="shop.searchPlaceholder" />
+              <select id="shop-sort" class="lang-select shop-sort">
+                <option value="featured" data-i18n="shop.sortFeatured">Featured</option>
+                <option value="price-asc" data-i18n="shop.sortPriceAsc">Price: Low to High</option>
+                <option value="price-desc" data-i18n="shop.sortPriceDesc">Price: High to Low</option>
+                <option value="rating" data-i18n="shop.sortRating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+          <p id="shop-auth-hint" class="sidebar-copy" data-i18n="shop.authHint"></p>
+          <div id="featured-grid" class="shop-product-grid"></div>
+        </section>
+
+        <section class="landing-section split-section">
+          <section class="glass-panel shop-cart-panel">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="shop.cartEyebrow">Cart Preview</p>
+              <h2 data-i18n="shop.cartTitle">Your loadout</h2>
+            </div>
+            <div id="cart-items" class="shop-cart-items"></div>
+            <div class="shop-cart-footer">
+              <div class="status-row">
+                <span data-i18n="shop.cartTotal">Estimated total</span>
+                <strong id="cart-total">&euro;0</strong>
+              </div>
+              <a class="primary-button full-width nav-link" href="/shop/cart" data-i18n="shop.checkout">Proceed to checkout</a>
+            </div>
+          </section>
+
+          <section class="glass-panel shop-trust-panel">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="shop.wishlistEyebrow">Saved Gear</p>
+              <h2 data-i18n="shop.wishlistTitle">Wishlist and buyer signals.</h2>
+            </div>
+            <div id="wishlist-items" class="shop-cart-items"></div>
+            <div class="shop-cart-footer">
+              <div class="status-row">
+                <span data-i18n="shop.wishlistCountLabel">Saved items</span>
+                <strong id="wishlist-total">0</strong>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="landing-section">
+          <section class="glass-panel shop-trust-panel">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="shop.trustEyebrow">Why Teams Buy Here</p>
+              <h2 data-i18n="shop.trustTitle">Built like a proper e-commerce storefront.</h2>
+            </div>
+            <div class="process-list">
+              <div class="process-step">
+                <span class="process-index">01</span>
+                <div>
+                  <h3 data-i18n="shop.trustOneTitle">Real stock labels</h3>
+                  <p data-i18n="shop.trustOneText">Products show availability, shipping estimate and category filters that feel like a real online store.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <span class="process-index">02</span>
+                <div>
+                  <h3 data-i18n="shop.trustTwoTitle">Smart browsing</h3>
+                  <p data-i18n="shop.trustTwoText">Search, featured sorting and quick add-to-cart interactions are already in place.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <span class="process-index">03</span>
+                <div>
+                  <h3 data-i18n="shop.trustThreeTitle">Bestseller layout</h3>
+                  <p data-i18n="shop.trustThreeText">Hero bundle, category cards, product grid and cart preview combine into a believable storefront flow.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/shop-ui.js"></script>
+    <script src="/assets/js/shop.js"></script>
+  </body>
+</html>

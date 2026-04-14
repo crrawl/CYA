@@ -1,0 +1,32 @@
+<svg width="900" height="1100" viewBox="0 0 900 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="1100" rx="48" fill="#07111F"/>
+  <rect width="900" height="1100" rx="48" fill="url(#bg)"/>
+  <circle cx="699" cy="170" r="182" fill="url(#glow)" fill-opacity="0.55"/>
+  <circle cx="193" cy="916" r="220" fill="#0EA5B8" fill-opacity="0.14"/>
+  <path d="M214 1100C260 860 365 726 534 726C704 726 788 845 836 1100H214Z" fill="#0B1628"/>
+  <path d="M311 1074C346 854 416 759 534 759C654 759 711 851 746 1074H311Z" fill="#101E33"/>
+  <path d="M646 451C646 576 566 655 468 655C370 655 290 576 290 451C290 325 370 225 468 225C566 225 646 325 646 451Z" fill="#D0A186"/>
+  <path d="M352 403C352 297 425 214 533 214C602 214 656 262 679 331C648 291 605 267 549 267C458 267 384 340 352 403Z" fill="#131313"/>
+  <path d="M326 451C326 305 412 188 537 188C664 188 714 303 714 443C714 488 705 534 687 569C682 456 639 329 522 329C428 329 361 394 326 451Z" fill="#1B1B1B"/>
+  <path d="M378 475C396 462 421 450 455 450C489 450 517 462 534 481" stroke="#8A5E48" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="413" cy="429" rx="16" ry="11" fill="#101318"/>
+  <ellipse cx="553" cy="429" rx="16" ry="11" fill="#101318"/>
+  <path d="M453 526C466 537 480 542 497 542C514 542 528 537 541 526" stroke="#8C5B55" stroke-width="8" stroke-linecap="round"/>
+  <path d="M343 380C371 349 406 334 451 337" stroke="#1B1B1B" stroke-width="16" stroke-linecap="round"/>
+  <path d="M522 337C566 331 604 343 637 374" stroke="#1B1B1B" stroke-width="16" stroke-linecap="round"/>
+  <path d="M384 652C432 695 498 705 563 678C607 660 636 633 653 600C639 701 583 770 491 770C404 770 345 714 384 652Z" fill="#D0A186"/>
+  <path d="M367 780C420 741 468 726 535 726C598 726 657 749 709 794L717 1100H257L367 780Z" fill="#111827"/>
+  <path d="M421 763C459 792 510 795 558 770" stroke="#1D2B46" stroke-width="12" stroke-linecap="round"/>
+  <rect x="70" y="68" width="236" height="52" rx="26" fill="#081324" fill-opacity="0.74" stroke="#18324B"/>
+  <text x="104" y="101" fill="#72E3FF" font-family="Arial, sans-serif" font-size="24" letter-spacing="2">CYA // LEAD OP</text>
+  <defs>
+    <linearGradient id="bg" x1="103" y1="82" x2="756" y2="1047" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A1426"/>
+      <stop offset="1" stop-color="#08111E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(699 170) rotate(90) scale(182)">
+      <stop stop-color="#72E3FF"/>
+      <stop offset="1" stop-color="#72E3FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

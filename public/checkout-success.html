@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Order Confirmed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell shop-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy">Order Confirmed</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/shop">Shop</a>
+          <a class="ghost-button nav-link" href="/shop/cart">Cart</a>
+          <a class="ghost-button nav-link" href="/users/me" data-auth-link="user" hidden>Profile</a>
+          <button class="ghost-button" type="button" data-logout-button data-auth-link="user" hidden>Logout</button>
+        </nav>
+      </header>
+
+      <main class="shop-main">
+        <section class="glass-panel">
+          <p class="eyebrow">Checkout Complete</p>
+          <h1 id="checkout-success-title" class="dashboard-title">Your order is confirmed.</h1>
+          <p id="checkout-success-copy" class="hero-text">Loading order summary...</p>
+        </section>
+
+        <section class="split-section">
+          <section class="glass-panel shop-cart-panel">
+            <div class="section-heading">
+              <p class="eyebrow">Order Summary</p>
+              <h2>Purchased items</h2>
+            </div>
+            <div id="checkout-success-items" class="shop-cart-items"></div>
+          </section>
+
+          <section class="glass-panel shop-trust-panel">
+            <div class="section-heading">
+              <p class="eyebrow">Delivery</p>
+              <h2>Shipping and payment</h2>
+            </div>
+            <div id="checkout-success-meta" class="admin-stack"></div>
+          </section>
+        </section>
+
+        <section class="glass-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Verified Buyer Reviews</p>
+            <h2>Leave a review for purchased products</h2>
+          </div>
+          <div id="checkout-review-forms" class="process-list"></div>
+          <p id="checkout-review-message" class="auth-message">You can review each product from this order.</p>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/shop-ui.js"></script>
+    <script src="/assets/js/checkout-success.js"></script>
+  </body>
+</html>

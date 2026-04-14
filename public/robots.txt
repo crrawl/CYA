@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /api
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /old/login
+Disallow: /old/ticket
+Disallow: /old/ticket/page
+Disallow: /tools
+Disallow: /users
+Disallow: /profile
+Disallow: /ticket
+Disallow: /shop/cart
+Disallow: /shop/wishlist
+Disallow: /shop/payment-methods
+Disallow: /shop/checkout
+Disallow: /shop/checkout/success

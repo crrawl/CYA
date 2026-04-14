@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Ping Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy">Ping Console</span>
+        </div>
+        <nav class="nav-actions">
+          <a class="ghost-button nav-link" href="/admin">Admin</a>
+          <a class="ghost-button nav-link" href="/">Home</a>
+        </nav>
+      </header>
+
+      <main class="shop-main">
+        <section class="glass-panel">
+          <p class="eyebrow">Internal Tool</p>
+          <h1 class="dashboard-title">Service reachability checks</h1>
+          <p class="hero-text">
+            This console is limited to predefined internal service targets and protected with Basic Auth.
+          </p>
+        </section>
+
+        <section class="split-section">
+          <section class="glass-panel shop-cart-panel">
+            <div class="section-heading">
+              <p class="eyebrow">Targets</p>
+              <h2>Available services</h2>
+            </div>
+            <div id="ping-services" class="post-list"></div>
+          </section>
+
+          <section class="glass-panel shop-trust-panel">
+            <div class="section-heading">
+              <p class="eyebrow">Result</p>
+              <h2>Latest check</h2>
+            </div>
+            <div id="ping-result" class="detail-content">
+              <p class="sidebar-copy">Select a service and run a check.</p>
+            </div>
+          </section>
+        </section>
+
+        <section id="cmdi-lab-panel" class="glass-panel" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">CMDi Lab</p>
+            <h2>Training-only command injection simulation</h2>
+            <p class="hero-text">
+              This section demonstrates unsafe shell command construction for students. Output is simulated and no real OS command is executed.
+            </p>
+          </div>
+          <form id="cmdi-lab-form" class="auth-form compact-form">
+            <label>
+              <span>Target input</span>
+              <input type="text" name="target" placeholder="127.0.0.1; whoami" required />
+            </label>
+            <button class="primary-button" type="submit">Run vulnerable check</button>
+          </form>
+          <div id="cmdi-lab-result" class="detail-content">
+            <p class="sidebar-copy">Set <code>ENABLE_VULN_CMDI=true</code> to expose this lab section.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/ping.js"></script>
+  </body>
+</html>

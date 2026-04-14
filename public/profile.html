@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell profile-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy" data-i18n="profile.brand">Profile Center</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/shop" data-i18n="nav.shop">Shop</a>
+          <a class="ghost-button nav-link" href="/blog" data-i18n="nav.blog">Blog</a>
+          <a class="ghost-button nav-link" href="/admin" data-i18n="nav.admin" data-auth-link="admin" hidden>Admin</a>
+          <a class="ghost-button nav-link" href="/dashboard" data-i18n="nav.dashboard" data-auth-link="admin" hidden>Dashboard</a>
+          <button id="logout-profile" class="ghost-button" data-i18n="nav.logout" data-auth-link="user" data-logout-button>Logout</button>
+        </nav>
+      </header>
+
+      <main class="profile-grid">
+        <section class="glass-panel profile-card">
+          <div class="panel-label" data-i18n="profile.identity">Identity</div>
+          <div class="profile-avatar-wrap">
+            <img
+              id="profile-avatar"
+              class="profile-avatar"
+              src="/uploads/default-avatar.svg"
+              alt="Profile avatar"
+              data-i18n-alt="profile.avatarAlt"
+            />
+          </div>
+          <h1 id="profile-name" class="profile-name" data-i18n="profile.loading">Loading...</h1>
+          <p id="profile-role" class="sidebar-copy" data-i18n="profile.loadingCopy">Profile loading...</p>
+          <div class="profile-meta">
+            <div class="status-row">
+              <span data-i18n="form.email">Email</span>
+              <strong id="profile-email">-</strong>
+            </div>
+            <div class="status-row">
+              <span data-i18n="form.phone">Phone</span>
+              <strong id="profile-phone">-</strong>
+            </div>
+            <div class="status-row">
+              <span data-i18n="form.username">Username</span>
+              <strong id="profile-username">-</strong>
+            </div>
+            <div class="status-row">
+              <span data-i18n="form.country">Country</span>
+              <strong id="profile-country">-</strong>
+            </div>
+            <div class="status-row">
+              <span data-i18n="form.city">City</span>
+              <strong id="profile-city">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-panel profile-editor">
+          <div class="panel-label" data-i18n="profile.editLabel">Edit Profile</div>
+          <h2 data-i18n="profile.title">Keep your operator profile up to date</h2>
+          <p class="sidebar-copy">
+            <span data-i18n="profile.subtitle">
+              Update your visible account details, contact information and profile image.
+            </span>
+          </p>
+
+          <form id="profile-form" class="auth-form">
+            <label>
+              <span data-i18n="form.fullName">Full Name</span>
+              <input
+                type="text"
+                name="fullName"
+                placeholder="John Doe"
+                data-i18n-placeholder="form.fullNamePlaceholder"
+                required
+              />
+            </label>
+            <label>
+              <span data-i18n="form.email">Email</span>
+              <input
+                type="email"
+                name="email"
+                placeholder="john@cya.local"
+                data-i18n-placeholder="form.emailPlaceholder"
+                required
+              />
+            </label>
+            <label>
+              <span data-i18n="form.phone">Phone</span>
+              <input
+                type="tel"
+                name="phone"
+                placeholder="+37120000000"
+                data-i18n-placeholder="form.phonePlaceholder"
+                required
+              />
+            </label>
+            <label>
+              <span data-i18n="form.country">Country</span>
+              <input type="text" name="country" placeholder="Latvia" list="profile-country-options" required />
+            </label>
+            <datalist id="profile-country-options"></datalist>
+            <label>
+              <span data-i18n="form.city">City</span>
+              <input type="text" name="city" placeholder="Riga" list="profile-city-options" required />
+            </label>
+            <datalist id="profile-city-options"></datalist>
+            <label>
+              <span data-i18n="form.profileImage">Profile Image</span>
+              <input type="file" name="profileImage" accept="image/*" />
+            </label>
+            <button type="submit" class="primary-button full-width" data-i18n="profile.save">
+              Save Changes
+            </button>
+          </form>
+
+          <p id="profile-message" class="auth-message" data-i18n="profile.message">
+            Edit your profile information and save when ready.
+          </p>
+
+          <section id="profile-get-lab" class="glass-panel admin-form" hidden>
+            <div class="panel-label">GET Lab</div>
+            <h3 data-i18n="profile.getLabTitle">Unsafe location update via GET</h3>
+            <p class="sidebar-copy" data-i18n="profile.getLabText">
+              This training form sends country and city changes through the URL query string so students can inspect them in DevTools Network.
+            </p>
+            <form id="profile-country-get-form" class="auth-form compact-form">
+              <label>
+                <span data-i18n="form.country">Country</span>
+                <input
+                  type="text"
+                  name="country"
+                  placeholder="Latvia"
+                  list="profile-country-get-options"
+                  autocomplete="off"
+                  required
+                />
+              </label>
+              <datalist id="profile-country-get-options"></datalist>
+              <label>
+                <span data-i18n="form.city">City</span>
+                <input
+                  type="text"
+                  name="city"
+                  placeholder="Riga"
+                  list="profile-city-get-options"
+                  autocomplete="off"
+                  required
+                />
+              </label>
+              <datalist id="profile-city-get-options"></datalist>
+              <button type="submit" class="ghost-button full-width" data-i18n="profile.getLabSubmit">
+                Update Location via GET
+              </button>
+            </form>
+            <p id="profile-country-get-message" class="auth-message" data-i18n="profile.getLabHint">
+              This action intentionally sends data in the URL.
+            </p>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/profile.js"></script>
+  </body>
+</html>

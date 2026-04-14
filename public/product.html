@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Product</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell shop-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy" data-i18n="product.brand">Product Detail</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/shop" data-i18n="nav.shop">Shop</a>
+          <a class="ghost-button nav-link" href="/shop/cart" data-i18n="shop.cart">Cart</a>
+          <a class="ghost-button nav-link" href="/shop/wishlist" data-i18n="shop.wishlist">Wishlist</a>
+          <button class="ghost-button" type="button" data-i18n="nav.logout" data-auth-link="user" data-logout-button hidden>Logout</button>
+        </nav>
+      </header>
+
+      <main class="product-page">
+        <section class="split-section product-layout">
+          <section class="glass-panel product-media-panel">
+            <img id="product-image" class="product-image" src="/uploads/default-avatar.svg" alt="Product" />
+          </section>
+
+          <section class="glass-panel product-info-panel">
+            <p id="product-badge" class="eyebrow">Featured</p>
+            <h1 id="product-title" class="shop-title">Loading product...</h1>
+            <p id="product-description" class="hero-text"></p>
+            <div class="product-meta-list">
+              <div class="status-row">
+                <span data-i18n="product.price">Price</span>
+                <strong id="product-price">&euro;0</strong>
+              </div>
+              <div class="status-row">
+                <span data-i18n="product.stock">Stock</span>
+                <strong id="product-stock">-</strong>
+              </div>
+              <div class="status-row">
+                <span data-i18n="product.shipping">Shipping</span>
+                <strong id="product-shipping">-</strong>
+              </div>
+              <div class="status-row">
+                <span data-i18n="product.rating">Rating</span>
+                <strong id="product-rating">-</strong>
+              </div>
+            </div>
+            <div class="product-actions">
+              <button id="product-wishlist" class="icon-button" type="button" aria-label="Wishlist">&#9825;</button>
+              <button id="product-add-cart" class="primary-button" type="button" data-i18n="shop.addToCart">Add to cart</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="product-detail-grid">
+          <section class="glass-panel product-detail-panel">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="product.detailEyebrow">Field Notes</p>
+              <h2 data-i18n="product.detailTitle">Purchase description</h2>
+            </div>
+            <div id="product-detail-copy" class="product-detail-copy"></div>
+          </section>
+
+          <section class="glass-panel product-rating-panel">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="product.reviewsEyebrow">Operator Feedback</p>
+              <h2 data-i18n="product.reviewsTitle">Buyer reviews</h2>
+            </div>
+            <div id="product-rating-summary" class="product-rating-summary"></div>
+            <div id="product-reviews" class="product-review-list"></div>
+          </section>
+        </section>
+
+        <section class="glass-panel product-gallery-panel">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="product.galleryEyebrow">Gallery</p>
+            <h2 data-i18n="product.galleryTitle">Buyer images and field shots</h2>
+          </div>
+          <div id="product-gallery" class="product-gallery-grid"></div>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/shop-ui.js"></script>
+    <script src="/assets/js/product.js"></script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell dashboard-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy" data-i18n="dashboard.brand">Protected Workspace</span>
+        </div>
+        <nav class="nav-actions">
+          <label class="lang-select-wrap" aria-label="Language">
+            <select class="lang-select" data-lang-select>
+              <option value="lv">Latviski</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <a class="ghost-button nav-link" href="/shop" data-i18n="nav.shop">Shop</a>
+          <a class="ghost-button nav-link" href="/admin" data-i18n="nav.admin" data-auth-link="admin" hidden>Admin</a>
+          <a class="ghost-button nav-link" href="/users/me" data-i18n="nav.profile" data-auth-link="user" hidden>Profile</a>
+          <button id="logout-button" class="ghost-button" data-i18n="nav.logout" data-auth-link="user" data-logout-button>Logout</button>
+        </nav>
+      </header>
+
+      <main class="hero-layout">
+        <section class="hero-copy">
+          <p class="eyebrow" data-i18n="dashboard.eyebrow">Authenticated Session</p>
+          <h1 class="dashboard-title" data-i18n="dashboard.title">Security operations are live.</h1>
+          <p class="hero-text" data-i18n="dashboard.text">
+            This dashboard is protected with signed JWT authentication for a cleaner API-first auth flow.
+          </p>
+        </section>
+
+        <section class="glass-panel status-panel">
+          <div class="panel-label" data-i18n="dashboard.identity">Identity</div>
+          <div class="status-stack">
+            <div class="status-row">
+              <span data-i18n="dashboard.operator">Operator</span>
+              <strong id="user-name" data-i18n="dashboard.loading">Loading...</strong>
+            </div>
+            <div class="status-row">
+              <span data-i18n="dashboard.session">Auth Mode</span>
+              <strong id="session-state" data-i18n="dashboard.checking">Checking...</strong>
+            </div>
+            <div class="status-row">
+              <span data-i18n="dashboard.jwt">JWT State</span>
+              <strong id="token-state" data-i18n="dashboard.checking">Checking...</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/nav.js"></script>
+    <script src="/assets/js/dashboard.js"></script>
+  </body>
+</html>

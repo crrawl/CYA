@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYA | Old Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">CYA</span>
+          <span class="brand-copy">Legacy Access</span>
+        </div>
+        <nav class="nav-actions">
+          <a class="ghost-button nav-link" href="/admin" data-auth-link="admin" hidden>Admin</a>
+          <a class="ghost-button nav-link" href="/dashboard" data-auth-link="admin" hidden>Dashboard</a>
+          <a class="ghost-button nav-link" href="/users/me" data-auth-link="user" hidden>Profile</a>
+          <a class="ghost-button nav-link" href="/login" data-auth-link="guest">Login</a>
+          <button class="ghost-button" type="button" data-auth-link="user" data-logout-button hidden>Logout</button>
+        </nav>
+      </header>
+    </div>
+    <div class="auth-shell">
+      <section class="glass-panel auth-screen">
+        <div class="auth-topbar">
+          <div class="panel-label">Login</div>
+        </div>
+        <h1 class="auth-title">For company users</h1>
+        <p class="auth-subtitle">{{TRANSPORT_MESSAGE}}</p>
+        <form class="auth-form" method="GET" action="{{FORM_ACTION}}">
+          <label>
+            <span>Username</span>
+            <input type="text" name="username" placeholder="owner" value="{{USERNAME}}" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="text" name="password" placeholder="OwnerAdmin2026!" value="{{PASSWORD}}" required />
+          </label>
+          <button type="submit" class="primary-button full-width">Login via GET</button>
+        </form>
+        <p class="auth-message {{STATUS_CLASS}}">{{MESSAGE}}</p>
+      </section>
+    </div>
+    <script src="/assets/js/nav.js"></script>
+  </body>
+</html>
